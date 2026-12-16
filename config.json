@@ -1,0 +1,4 @@
+{"user":"deveshbervar","name":"DEVESH","tagline":"Physics undergrad exploring AI and scientific computing","place":"Haryana, India",
+ "log":[["building AI + physics projects","now"],["preparing for research internships","now"],["forked MNE-Python and HSF Phoenix to dig into","2026"],["wrote small Python projects: calculator, list","2025"],["started exploring open source: pandas, scikit-learn","2024"],["init: B.Sc. Physics (Hons.), Central University of Haryana","uni"]],
+ "themes":{"dark":{"bg":"#0d0820","card":"#1a1038","line":"#6d3fd1","text":"#efe9ff","dim":"#a595d6","accent":"#a872ff"},
+  "light":{"bg":"#f5f1ff","card":"#e9e0ff","line":"#b497f0","text":"#22124a","dim":"#6b5a99","accent":"#6d28d9"}}}

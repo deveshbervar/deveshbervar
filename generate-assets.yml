@@ -1,0 +1,26 @@
+name: Generate artwork
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: [build.py, anime.py, config.json, icons.json, "assets/custom-banner.jpg", .github/workflows/generate-assets.yml]
+permissions:
+  contents: write
+concurrency: profile-build
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: pip install -r requirements.txt
+      - env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -fsSL "https://github.com/${{ github.repository_owner }}.png?size=460" -o photo.jpg
+          python build.py
+          python anime.py
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add assets
+          git diff --cached --quiet || (git commit -m "Generate artwork" && git pull --rebase && git push)
